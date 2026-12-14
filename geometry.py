@@ -6,7 +6,7 @@ Created on Sun Dec 12 19:16:32 2026
 """
 
 import numpy as np
-
+from scipy.interpolate import BSpline
 eps = 0.02
 
 # 1. COMPLETE TOOLPATH A–R
@@ -32,4 +32,10 @@ for i in range(1, len(P) - 1):
     control_points.append(
         [B - d*a, B - 2*d*a/3, B,
          B + 2*d*b/3, B + d*b])
+  
+  # 3. B-SPLINE CONSTRUCTION
+knots = [0, 0, 0, 0, 0.5, 1, 1, 1, 1]
+u = np.linspace(0, 1, 201)[:-1]
+curves = [BSpline(knots, cp, 3) for cp in control_points]
+bends = [curve(u) for curve in curves]
 
